@@ -18,6 +18,10 @@ def main() -> int:
     target = os.path.join(out_dir, "entry.png")
     shutil.copyfile(source, target)
     size = os.path.getsize(target)
+    limit = 1024 * 1024
+    if size > limit:
+        print(f"entry.png is {size} bytes, over the {limit}-byte gate", file=sys.stderr)
+        return 1
     print(f"wrote {target} ({size} bytes)")
     return 0
 
